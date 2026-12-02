@@ -1,4 +1,4 @@
-/**
+﻿/**
  * EcoSphere - Core Application Logic
  * Handles theme, navigation, modals, toasts, localStorage helpers
  */
@@ -44,6 +44,7 @@
     document.addEventListener('click', (e) => {
       if (!btn.contains(e.target) && !menu.contains(e.target)) {
         menu.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
       }
     });
   }
@@ -111,10 +112,22 @@
       }
     },
     set(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (error) {
+        console.warn("EcoSphere storage error:", error);
+        return false;
+      }
     },
     remove(key) {
-      localStorage.removeItem(key);
+      try {
+        localStorage.removeItem(key);
+        return true;
+      } catch (error) {
+        console.warn("EcoSphere storage error:", error);
+        return false;
+      }
     }
   };
 
@@ -163,3 +176,5 @@
     };
   });
 })();
+
+
