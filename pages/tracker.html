@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -89,7 +89,7 @@
 
           <div class="flex items-center justify-between pt-2">
             <div class="text-sm">
-              Estimated impact: <span id="estimateValue" class="font-bold text-primary-600">0.00 kg CO₂e</span>
+              Estimated impact: <span id="estimateValue" class="font-bold text-primary-600">0.00 kg COâ‚‚e</span>
             </div>
             <button type="submit" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl transition">
               Log Activity
@@ -101,7 +101,7 @@
       <!-- Logged Entries -->
       <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
-          <h2 class="font-semibold">Today’s Entries</h2>
+          <h2 class="font-semibold">Todayâ€™s Entries</h2>
           <button id="clearLogs" class="text-sm text-red-500 hover:underline">Clear all</button>
         </div>
         <div id="logList" class="divide-y divide-gray-100 dark:divide-gray-700">
@@ -197,7 +197,7 @@
       let factorKey = data.mode || data.type;
       let amount = parseFloat(data.distance || data.amount) || 0;
       const emission = EcoSphere.calculateEmission(factorKey, amount);
-      document.getElementById('estimateValue').textContent = emission.toFixed(2) + ' kg CO₂e';
+      document.getElementById('estimateValue').textContent = emission.toFixed(2) + ' kg COâ‚‚e';
     }
 
     function renderLogs() {
@@ -214,7 +214,7 @@
         <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/40">
           <div>
             <div class="font-medium text-sm">${l.label}</div>
-            <div class="text-xs text-gray-500">${l.detail} • ${l.time}</div>
+            <div class="text-xs text-gray-500">${l.detail} â€¢ ${l.time}</div>
           </div>
           <div class="text-sm font-semibold text-primary-600">${l.emission} kg</div>
         </div>
@@ -275,5 +275,8 @@
     renderFields();
     renderLogs();
   </script>
+
+<script src="../js/tracker-validation.js"></script>
 </body>
 </html>
+
