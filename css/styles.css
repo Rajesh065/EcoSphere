@@ -173,3 +173,165 @@ input:focus, select:focus, textarea:focus {
     overflow-x: auto;
   }
 }
+
+
+/* ========================================
+   EcoSphere Responsive Design Improvements
+   ======================================== */
+
+/* Prevent horizontal scrolling */
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video {
+    max-width: 100%;
+}
+
+/* Better responsive containers */
+.container,
+.max-w-7xl,
+.max-w-6xl,
+.max-w-5xl,
+.max-w-4xl {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tablet screens */
+@media (max-width: 1024px) {
+    .page-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .chart-container {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .stat-card {
+        min-width: 0;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    .page-content {
+        padding-top: 90px;
+        padding-bottom: 40px;
+    }
+
+    /* Responsive cards */
+    .feature-card,
+    .stat-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Responsive headings */
+    h1 {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+    }
+
+    /* Responsive buttons */
+    button,
+    .button {
+        max-width: 100%;
+    }
+
+    /* Responsive forms */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Responsive charts */
+    .chart-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Responsive modals */
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    /* Responsive activity items */
+    .activity-item {
+        margin-left: 0.25rem;
+        padding-left: 0.75rem;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+    .page-content {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .feature-card,
+    .stat-card {
+        padding: 16px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+    .badge {
+        font-size: 11px;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-content {
+        padding: 16px;
+    }
+
+    /* Prevent long text from breaking layouts */
+    p,
+    h1,
+    h2,
+    h3,
+    span {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
