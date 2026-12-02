@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -90,9 +90,9 @@
                 <h3 class="font-semibold text-lg">Shift 3 weekly car trips to public transit</h3>
                 <span class="badge bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">High Impact</span>
               </div>
-              <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Your commute data shows regular 25–35 km car trips. Replacing three of these with train or bus each week can cut ~0.9 tCO₂e annually.</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Your commute data shows regular 25â€“35 km car trips. Replacing three of these with train or bus each week can cut ~0.9 tCOâ‚‚e annually.</p>
               <div class="flex flex-wrap gap-4 text-sm">
-                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.92 tCO₂e / year</strong></div>
+                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.92 tCOâ‚‚e / year</strong></div>
                 <div><span class="text-gray-500">Difficulty:</span> <strong>Medium</strong></div>
                 <div><span class="text-gray-500">Score impact:</span> <strong class="text-primary-600">+4 points</strong></div>
               </div>
@@ -113,9 +113,9 @@
                 <h3 class="font-semibold text-lg">Optimize home heating schedule</h3>
                 <span class="badge bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Medium Impact</span>
               </div>
-              <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Your energy logs peak between 6–9 AM and 6–10 PM. A smart thermostat schedule reducing temperature by 1.5°C during low-occupancy hours can save significant energy.</p>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Your energy logs peak between 6â€“9 AM and 6â€“10 PM. A smart thermostat schedule reducing temperature by 1.5Â°C during low-occupancy hours can save significant energy.</p>
               <div class="flex flex-wrap gap-4 text-sm">
-                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.41 tCO₂e / year</strong></div>
+                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.41 tCOâ‚‚e / year</strong></div>
                 <div><span class="text-gray-500">Difficulty:</span> <strong>Low</strong></div>
               </div>
               <button onclick="EcoSphere.showToast('Added to your action plan!', 'success')" class="mt-4 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition">
@@ -137,8 +137,8 @@
               </div>
               <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Food currently accounts for 18% of your footprint. Shifting two additional days to fully plant-based meals reduces both emissions and cost.</p>
               <div class="flex flex-wrap gap-4 text-sm">
-                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.35 tCO₂e / year</strong></div>
-                <div><span class="text-gray-500">Difficulty:</span> <strong>Low–Medium</strong></div>
+                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.35 tCOâ‚‚e / year</strong></div>
+                <div><span class="text-gray-500">Difficulty:</span> <strong>Lowâ€“Medium</strong></div>
               </div>
               <button onclick="EcoSphere.showToast('Added to your action plan!', 'success')" class="mt-4 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition">
                 Add to Action Plan
@@ -179,7 +179,7 @@
 
         <div class="mt-8 p-5 rounded-xl bg-primary-50 dark:bg-primary-900/30 text-center">
           <div class="text-sm text-gray-500 dark:text-gray-400 mb-1">Projected annual reduction</div>
-          <div id="projectedSaving" class="text-3xl font-bold text-primary-600">0.78 tCO₂e</div>
+          <div id="projectedSaving" class="text-3xl font-bold text-primary-600">0.78 tCOâ‚‚e</div>
           <div class="text-sm text-gray-500 mt-1">New Eco Score projection: <strong id="newScore">A</strong></div>
         </div>
       </div>
@@ -204,7 +204,7 @@
 
       // Rough calculation for demo
       const saving = (car * 0.31) + (energy * 0.022) + (food * 0.18);
-      document.getElementById('projectedSaving').textContent = saving.toFixed(2) + ' tCO₂e';
+      document.getElementById('projectedSaving').textContent = saving.toFixed(2) + ' tCOâ‚‚e';
 
       let score = 'B+';
       if (saving > 1.2) score = 'A+';
@@ -219,5 +219,8 @@
     });
     updateSimulator();
   </script>
+
+<script src="../js/insights-plan.js"></script>
 </body>
 </html>
+
