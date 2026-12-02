@@ -57,3 +57,26 @@ This is a complete, production-quality **front-end demonstration**. A full enter
 ---
 
 Built with care for climate action • 2026
+
+## Improvements
+
+- Carbon tracker input validation
+- Responsive dashboard charts
+- Persistent AI insights action plan
+- Community challenge participation
+- Emission factor methodology documentation
+- Accessible mobile navigation
+- LocalStorage error handling
+- CSV carbon activity report export
+
+## Data storage
+
+Activity data and preferences are stored locally in the browser. Clearing browser site data may remove locally stored information.
+
+## CSV reporting
+
+The dashboard provides a CSV download of locally stored carbon activity records.
+
+## Limitations
+
+Emission factors and recommendations are illustrative estimates. Actual emissions vary by location, supplier and methodology.
