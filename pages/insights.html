@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Insights | EcoSphere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+            accent: { 400:'#22d3ee',500:'#06b6d4',600:'#0891b2' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="flex items-center gap-2 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center shadow-lg">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>
+            </div>
+            <span class="font-bold text-xl tracking-tight">Eco<span class="text-primary-600">Sphere</span></span>
+          </a>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="../index.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Home</a>
+          <a href="dashboard.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Dashboard</a>
+          <a href="tracker.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Carbon Tracker</a>
+          <a href="insights.html" class="nav-link active px-3 py-2 rounded-lg text-sm font-medium">AI Insights</a>
+          <a href="community.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Community</a>
+          <a href="about.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">About</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+            <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+      <div class="px-4 py-3 space-y-1">
+        <a href="../index.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
+        <a href="dashboard.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Dashboard</a>
+        <a href="tracker.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Carbon Tracker</a>
+        <a href="insights.html" class="block px-3 py-2 rounded-lg text-sm font-medium bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">AI Insights</a>
+        <a href="community.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Community</a>
+        <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-content pt-24 pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 text-xs font-semibold mb-3">
+          <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+          Powered by EcoSphere AI
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold">AI Insights & Recommendations</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Personalized reduction strategies based on your activity patterns.</p>
+      </div>
+
+      <!-- Priority Recommendations -->
+      <div class="space-y-4 mb-10">
+        <h2 class="font-semibold text-lg">Top Opportunities</h2>
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 hover:border-primary-200 dark:hover:border-primary-800 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center flex-shrink-0">
+              <span class="text-xl font-bold text-emerald-600">1</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-4 mb-2">
+                <h3 class="font-semibold text-lg">Shift 3 weekly car trips to public transit</h3>
+                <span class="badge bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">High Impact</span>
+              </div>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Your commute data shows regular 25–35 km car trips. Replacing three of these with train or bus each week can cut ~0.9 tCO₂e annually.</p>
+              <div class="flex flex-wrap gap-4 text-sm">
+                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.92 tCO₂e / year</strong></div>
+                <div><span class="text-gray-500">Difficulty:</span> <strong>Medium</strong></div>
+                <div><span class="text-gray-500">Score impact:</span> <strong class="text-primary-600">+4 points</strong></div>
+              </div>
+              <button onclick="EcoSphere.showToast('Added to your action plan!', 'success')" class="mt-4 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition">
+                Add to Action Plan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 hover:border-primary-200 dark:hover:border-primary-800 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center flex-shrink-0">
+              <span class="text-xl font-bold text-amber-600">2</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-4 mb-2">
+                <h3 class="font-semibold text-lg">Optimize home heating schedule</h3>
+                <span class="badge bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">Medium Impact</span>
+              </div>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Your energy logs peak between 6–9 AM and 6–10 PM. A smart thermostat schedule reducing temperature by 1.5°C during low-occupancy hours can save significant energy.</p>
+              <div class="flex flex-wrap gap-4 text-sm">
+                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.41 tCO₂e / year</strong></div>
+                <div><span class="text-gray-500">Difficulty:</span> <strong>Low</strong></div>
+              </div>
+              <button onclick="EcoSphere.showToast('Added to your action plan!', 'success')" class="mt-4 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition">
+                Add to Action Plan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 hover:border-primary-200 dark:hover:border-primary-800 transition">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0">
+              <span class="text-xl font-bold text-blue-600">3</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-4 mb-2">
+                <h3 class="font-semibold text-lg">Increase plant-based meals to 5 days/week</h3>
+                <span class="badge bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">Steady Impact</span>
+              </div>
+              <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Food currently accounts for 18% of your footprint. Shifting two additional days to fully plant-based meals reduces both emissions and cost.</p>
+              <div class="flex flex-wrap gap-4 text-sm">
+                <div><span class="text-gray-500">Potential saving:</span> <strong class="text-primary-600">0.35 tCO₂e / year</strong></div>
+                <div><span class="text-gray-500">Difficulty:</span> <strong>Low–Medium</strong></div>
+              </div>
+              <button onclick="EcoSphere.showToast('Added to your action plan!', 'success')" class="mt-4 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition">
+                Add to Action Plan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenario Simulator -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 mb-8">
+        <h2 class="font-semibold text-lg mb-4">What-if Scenario Simulator</h2>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-5">Adjust the levers below to see projected annual savings.</p>
+
+        <div class="space-y-6">
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <label>Car trips replaced by transit (per week)</label>
+              <span id="carVal" class="font-medium">2</span>
+            </div>
+            <input type="range" id="carSlider" min="0" max="7" value="2" class="w-full accent-primary-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <label>Home energy reduction (%)</label>
+              <span id="energyVal" class="font-medium">10%</span>
+            </div>
+            <input type="range" id="energySlider" min="0" max="40" value="10" class="w-full accent-primary-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-2">
+              <label>Extra plant-based days per week</label>
+              <span id="foodVal" class="font-medium">1</span>
+            </div>
+            <input type="range" id="foodSlider" min="0" max="5" value="1" class="w-full accent-primary-600" />
+          </div>
+        </div>
+
+        <div class="mt-8 p-5 rounded-xl bg-primary-50 dark:bg-primary-900/30 text-center">
+          <div class="text-sm text-gray-500 dark:text-gray-400 mb-1">Projected annual reduction</div>
+          <div id="projectedSaving" class="text-3xl font-bold text-primary-600">0.78 tCO₂e</div>
+          <div class="text-sm text-gray-500 mt-1">New Eco Score projection: <strong id="newScore">A</strong></div>
+        </div>
+      </div>
+
+      <!-- Methodology note -->
+      <div class="text-xs text-gray-400 text-center">
+        Insights are generated using IPCC emission factors, regional grid intensity data, and behavioral models. Results are estimates.
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    function updateSimulator() {
+      const car = +document.getElementById('carSlider').value;
+      const energy = +document.getElementById('energySlider').value;
+      const food = +document.getElementById('foodSlider').value;
+
+      document.getElementById('carVal').textContent = car;
+      document.getElementById('energyVal').textContent = energy + '%';
+      document.getElementById('foodVal').textContent = food;
+
+      // Rough calculation for demo
+      const saving = (car * 0.31) + (energy * 0.022) + (food * 0.18);
+      document.getElementById('projectedSaving').textContent = saving.toFixed(2) + ' tCO₂e';
+
+      let score = 'B+';
+      if (saving > 1.2) score = 'A+';
+      else if (saving > 0.9) score = 'A';
+      else if (saving > 0.6) score = 'A-';
+      else if (saving > 0.3) score = 'B+';
+      document.getElementById('newScore').textContent = score;
+    }
+
+    ['carSlider', 'energySlider', 'foodSlider'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSimulator);
+    });
+    updateSimulator();
+  </script>
+</body>
+</html>

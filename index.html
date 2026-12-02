@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EcoSphere - AI-Powered Carbon Intelligence & Sustainability Platform" />
+  <title>EcoSphere | AI Carbon Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+            accent: { 400:'#22d3ee',500:'#06b6d4',600:'#0891b2' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="flex items-center gap-2 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+            </div>
+            <span class="font-bold text-xl tracking-tight">Eco<span class="text-primary-600">Sphere</span></span>
+          </a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="nav-link active px-3 py-2 rounded-lg text-sm font-medium">Home</a>
+          <a href="pages/dashboard.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Dashboard</a>
+          <a href="pages/tracker.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Carbon Tracker</a>
+          <a href="pages/insights.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">AI Insights</a>
+          <a href="pages/community.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Community</a>
+          <a href="pages/about.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">About</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition" aria-label="Toggle theme">
+            <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+          <a href="pages/dashboard.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg shadow transition">
+            Launch App
+          </a>
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+      <div class="px-4 py-3 space-y-1">
+        <a href="index.html" class="block px-3 py-2 rounded-lg text-sm font-medium bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">Home</a>
+        <a href="pages/dashboard.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Dashboard</a>
+        <a href="pages/tracker.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Carbon Tracker</a>
+        <a href="pages/insights.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">AI Insights</a>
+        <a href="pages/community.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Community</a>
+        <a href="pages/about.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative pt-28 pb-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800"></div>
+    <div class="absolute top-20 right-0 w-96 h-96 bg-primary-200/40 dark:bg-primary-900/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-accent-200/30 dark:bg-accent-900/20 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+            AI-Powered • Real-time Carbon Intelligence
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+            Measure. Reduce.<br>
+            <span class="bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent">Regenerate.</span>
+          </h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-xl">
+            EcoSphere is the modern platform that helps individuals, teams and organizations track carbon footprints, get AI-driven reduction strategies, and turn sustainability goals into measurable action.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="pages/dashboard.html" class="inline-flex items-center gap-2 px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 transition transform hover:-translate-y-0.5">
+              Open Dashboard
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="pages/tracker.html" class="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 font-semibold rounded-xl transition">
+              Start Tracking
+            </a>
+          </div>
+
+          <div class="mt-10 flex items-center gap-8 text-sm">
+            <div>
+              <div class="text-2xl font-bold text-primary-600">2.4M+</div>
+              <div class="text-gray-500 dark:text-gray-400">Tons CO₂ tracked</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-primary-600">48k</div>
+              <div class="text-gray-500 dark:text-gray-400">Active users</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-primary-600">92%</div>
+              <div class="text-gray-500 dark:text-gray-400">Avg. reduction goal</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-semibold">Live Carbon Snapshot</h3>
+              <span class="text-xs px-2 py-1 rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300">Updated just now</span>
+            </div>
+            <canvas id="heroChart" height="220"></canvas>
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center text-sm">
+              <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50">
+                <div class="font-bold text-lg">12.4</div>
+                <div class="text-gray-500 text-xs">tCO₂e / yr</div>
+              </div>
+              <div class="p-3 rounded-xl bg-primary-50 dark:bg-primary-900/30">
+                <div class="font-bold text-lg text-primary-600">-18%</div>
+                <div class="text-gray-500 text-xs">vs last year</div>
+              </div>
+              <div class="p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50">
+                <div class="font-bold text-lg">A-</div>
+                <div class="text-gray-500 text-xs">Eco Score</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-20 bg-white dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Everything you need to act on climate</h2>
+        <p class="text-gray-600 dark:text-gray-400">From personal footprint tracking to enterprise-grade reporting and AI recommendations.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="feature-card p-6 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-primary-200 dark:hover:border-primary-800 transition group">
+          <div class="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/40 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Smart Carbon Tracker</h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">Log travel, energy, food and purchases. Automatic emission factors and beautiful visualizations.</p>
+        </div>
+
+        <div class="feature-card p-6 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-primary-200 dark:hover:border-primary-800 transition group">
+          <div class="w-12 h-12 rounded-xl bg-accent-100 dark:bg-cyan-900/40 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <svg class="w-6 h-6 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">AI Insights Engine</h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">Personalized reduction roadmaps powered by the latest climate models and behavioral science.</p>
+        </div>
+
+        <div class="feature-card p-6 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-primary-200 dark:hover:border-primary-800 transition group">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Community & Challenges</h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">Join teams, compete in reduction challenges, and share verified impact with your network.</p>
+        </div>
+
+        <div class="feature-card p-6 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-primary-200 dark:hover:border-primary-800 transition group">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Verified Reporting</h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">Generate audit-ready reports aligned with GHG Protocol, SBTi and CSRD frameworks.</p>
+        </div>
+
+        <div class="feature-card p-6 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-primary-200 dark:hover:border-primary-800 transition group">
+          <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-900/40 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <svg class="w-6 h-6 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Real-time Alerts</h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">Get notified when emissions spike or when high-impact reduction opportunities appear.</p>
+        </div>
+
+        <div class="feature-card p-6 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-primary-200 dark:hover:border-primary-800 transition group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Open Data APIs</h3>
+          <p class="text-gray-600 dark:text-gray-400 text-sm">Connect your existing tools. Full REST & webhook support for seamless integration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-600 to-accent-600 p-10 sm:p-14 text-white text-center">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4 relative">Ready to cut your carbon footprint?</h2>
+        <p class="text-primary-100 mb-8 max-w-xl mx-auto relative">Join thousands already measuring, reducing and reporting with EcoSphere.</p>
+        <a href="pages/dashboard.html" class="relative inline-flex items-center gap-2 px-8 py-3.5 bg-white text-primary-700 font-semibold rounded-xl shadow-lg hover:shadow-xl transition">
+          Get Started Free
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>
+            </div>
+            <span class="font-bold text-lg">EcoSphere</span>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">AI-powered carbon intelligence for a regenerative future.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">Product</h4>
+          <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+            <li><a href="pages/dashboard.html" class="hover:text-primary-600">Dashboard</a></li>
+            <li><a href="pages/tracker.html" class="hover:text-primary-600">Carbon Tracker</a></li>
+            <li><a href="pages/insights.html" class="hover:text-primary-600">AI Insights</a></li>
+            <li><a href="pages/community.html" class="hover:text-primary-600">Community</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">Company</h4>
+          <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+            <li><a href="pages/about.html" class="hover:text-primary-600">About</a></li>
+            <li><a href="#" class="hover:text-primary-600">Careers</a></li>
+            <li><a href="#" class="hover:text-primary-600">Blog</a></li>
+            <li><a href="#" class="hover:text-primary-600">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-3">Legal</h4>
+          <ul class="space-y-2 text-sm text-gray-500 dark:text-gray-400">
+            <li><a href="#" class="hover:text-primary-600">Privacy</a></li>
+            <li><a href="#" class="hover:text-primary-600">Terms</a></li>
+            <li><a href="#" class="hover:text-primary-600">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-10 pt-8 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-gray-500">
+        © 2026 EcoSphere. Built for real-world climate action.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script>
+    // Hero chart
+    document.addEventListener('DOMContentLoaded', () => {
+      const ctx = document.getElementById('heroChart');
+      if (ctx) {
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],
+            datasets: [{
+              label: 'tCO₂e',
+              data: [1.4, 1.35, 1.28, 1.22, 1.15, 1.08, 1.02, 0.98, 0.95, 0.91, 0.88],
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16,185,129,0.1)',
+              fill: true,
+              tension: 0.4,
+              pointRadius: 3,
+              pointBackgroundColor: '#10b981'
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: false, grid: { color: 'rgba(0,0,0,0.05)' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

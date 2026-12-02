@@ -1,0 +1,19 @@
+{
+  "version": "2026.1",
+  "source": "IPCC / DEFRA / regional averages (illustrative)",
+  "factors": {
+    "car_petrol": { "value": 0.192, "unit": "kgCO2e/km", "note": "Average petrol car" },
+    "car_diesel": { "value": 0.171, "unit": "kgCO2e/km", "note": "Average diesel car" },
+    "car_electric": { "value": 0.053, "unit": "kgCO2e/km", "note": "Depends on grid intensity" },
+    "bus": { "value": 0.089, "unit": "kgCO2e/km", "note": "Average local bus" },
+    "train": { "value": 0.041, "unit": "kgCO2e/km", "note": "National rail average" },
+    "flight_short": { "value": 0.255, "unit": "kgCO2e/km", "note": "Short-haul < 1500 km" },
+    "flight_long": { "value": 0.195, "unit": "kgCO2e/km", "note": "Long-haul, economy" },
+    "electricity": { "value": 0.233, "unit": "kgCO2e/kWh", "note": "Average grid mix" },
+    "natural_gas": { "value": 0.184, "unit": "kgCO2e/kWh", "note": "Combustion only" },
+    "meat": { "value": 27.0, "unit": "kgCO2e/kg", "note": "Beef-heavy average" },
+    "dairy": { "value": 3.2, "unit": "kgCO2e/kg", "note": "Milk / cheese average" },
+    "vegetables": { "value": 0.4, "unit": "kgCO2e/kg", "note": "Plant-based foods" },
+    "electronics": { "value": 45.0, "unit": "kgCO2e/item", "note": "Rough consumer electronics" }
+  }
+}

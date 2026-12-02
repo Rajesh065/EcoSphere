@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbon Tracker | EcoSphere</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+            accent: { 400:'#22d3ee',500:'#06b6d4',600:'#0891b2' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="flex items-center gap-2 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center shadow-lg">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064"/></svg>
+            </div>
+            <span class="font-bold text-xl tracking-tight">Eco<span class="text-primary-600">Sphere</span></span>
+          </a>
+        </div>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="../index.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Home</a>
+          <a href="dashboard.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Dashboard</a>
+          <a href="tracker.html" class="nav-link active px-3 py-2 rounded-lg text-sm font-medium">Carbon Tracker</a>
+          <a href="insights.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">AI Insights</a>
+          <a href="community.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">Community</a>
+          <a href="about.html" class="nav-link px-3 py-2 rounded-lg text-sm font-medium">About</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="themeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+            <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+      <div class="px-4 py-3 space-y-1">
+        <a href="../index.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Home</a>
+        <a href="dashboard.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Dashboard</a>
+        <a href="tracker.html" class="block px-3 py-2 rounded-lg text-sm font-medium bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300">Carbon Tracker</a>
+        <a href="insights.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">AI Insights</a>
+        <a href="community.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">Community</a>
+        <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-content pt-24 pb-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <h1 class="text-2xl sm:text-3xl font-bold">Carbon Tracker</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Log activities and instantly see their climate impact.</p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6" id="categoryTabs">
+        <button data-cat="transport" class="cat-tab active px-4 py-2 rounded-full text-sm font-medium bg-primary-600 text-white">Transport</button>
+        <button data-cat="energy" class="cat-tab px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700">Home Energy</button>
+        <button data-cat="food" class="cat-tab px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700">Food</button>
+        <button data-cat="goods" class="cat-tab px-4 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700">Goods</button>
+      </div>
+
+      <!-- Form Card -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6 mb-8">
+        <form id="logForm" class="space-y-5">
+          <div id="formFields">
+            <!-- Dynamic fields -->
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <div class="text-sm">
+              Estimated impact: <span id="estimateValue" class="font-bold text-primary-600">0.00 kg CO₂e</span>
+            </div>
+            <button type="submit" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl transition">
+              Log Activity
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Logged Entries -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden">
+        <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+          <h2 class="font-semibold">Today’s Entries</h2>
+          <button id="clearLogs" class="text-sm text-red-500 hover:underline">Clear all</button>
+        </div>
+        <div id="logList" class="divide-y divide-gray-100 dark:divide-gray-700">
+          <div class="px-6 py-8 text-center text-gray-400 text-sm" id="emptyState">
+            No entries yet. Log your first activity above.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    const categories = {
+      transport: {
+        fields: [
+          { name: 'mode', label: 'Mode', type: 'select', options: [
+            { v: 'car_petrol', t: 'Car (Petrol)' },
+            { v: 'car_diesel', t: 'Car (Diesel)' },
+            { v: 'car_electric', t: 'Car (Electric)' },
+            { v: 'bus', t: 'Bus' },
+            { v: 'train', t: 'Train' },
+            { v: 'flight_short', t: 'Flight (Short-haul)' },
+            { v: 'flight_long', t: 'Flight (Long-haul)' }
+          ]},
+          { name: 'distance', label: 'Distance (km)', type: 'number', placeholder: 'e.g. 25' }
+        ]
+      },
+      energy: {
+        fields: [
+          { name: 'type', label: 'Type', type: 'select', options: [
+            { v: 'electricity', t: 'Electricity' },
+            { v: 'natural_gas', t: 'Natural Gas' }
+          ]},
+          { name: 'amount', label: 'Amount (kWh)', type: 'number', placeholder: 'e.g. 12.5' }
+        ]
+      },
+      food: {
+        fields: [
+          { name: 'type', label: 'Type', type: 'select', options: [
+            { v: 'meat', t: 'Meat / Poultry' },
+            { v: 'dairy', t: 'Dairy' },
+            { v: 'vegetables', t: 'Vegetables / Plant-based' }
+          ]},
+          { name: 'amount', label: 'Amount (kg)', type: 'number', placeholder: 'e.g. 0.4' }
+        ]
+      },
+      goods: {
+        fields: [
+          { name: 'type', label: 'Type', type: 'select', options: [
+            { v: 'electronics', t: 'Electronics' }
+          ]},
+          { name: 'amount', label: 'Quantity', type: 'number', placeholder: '1' }
+        ]
+      }
+    };
+
+    let currentCat = 'transport';
+    let logs = EcoSphere.Storage.get('ecosphere_logs', []);
+
+    function renderFields() {
+      const container = document.getElementById('formFields');
+      const cat = categories[currentCat];
+      container.innerHTML = cat.fields.map(f => {
+        if (f.type === 'select') {
+          return `
+            <div>
+              <label class="block text-sm font-medium mb-1">${f.label}</label>
+              <select name="${f.name}" class="w-full border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-2.5 bg-transparent">
+                ${f.options.map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
+              </select>
+            </div>`;
+        }
+        return `
+          <div>
+            <label class="block text-sm font-medium mb-1">${f.label}</label>
+            <input type="number" step="0.1" min="0" name="${f.name}" placeholder="${f.placeholder || ''}"
+              class="w-full border border-gray-200 dark:border-gray-600 rounded-lg px-3 py-2.5 bg-transparent" required />
+          </div>`;
+      }).join('');
+
+      // Live estimate
+      container.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('input', updateEstimate);
+        el.addEventListener('change', updateEstimate);
+      });
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const form = document.getElementById('logForm');
+      const data = Object.fromEntries(new FormData(form));
+      let factorKey = data.mode || data.type;
+      let amount = parseFloat(data.distance || data.amount) || 0;
+      const emission = EcoSphere.calculateEmission(factorKey, amount);
+      document.getElementById('estimateValue').textContent = emission.toFixed(2) + ' kg CO₂e';
+    }
+
+    function renderLogs() {
+      const list = document.getElementById('logList');
+      const empty = document.getElementById('emptyState');
+      if (!logs.length) {
+        list.innerHTML = '';
+        list.appendChild(empty);
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      list.innerHTML = logs.slice().reverse().map((l, i) => `
+        <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700/40">
+          <div>
+            <div class="font-medium text-sm">${l.label}</div>
+            <div class="text-xs text-gray-500">${l.detail} • ${l.time}</div>
+          </div>
+          <div class="text-sm font-semibold text-primary-600">${l.emission} kg</div>
+        </div>
+      `).join('');
+    }
+
+    // Tabs
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach(b => {
+          b.classList.remove('active', 'bg-primary-600', 'text-white');
+          b.classList.add('bg-gray-100', 'dark:bg-gray-800');
+        });
+        btn.classList.add('active', 'bg-primary-600', 'text-white');
+        btn.classList.remove('bg-gray-100', 'dark:bg-gray-800');
+        currentCat = btn.dataset.cat;
+        renderFields();
+      });
+    });
+
+    document.getElementById('logForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      let factorKey = data.mode || data.type;
+      let amount = parseFloat(data.distance || data.amount) || 0;
+      const emission = EcoSphere.calculateEmission(factorKey, amount);
+      const labels = {
+        car_petrol: 'Car (Petrol)', car_diesel: 'Car (Diesel)', car_electric: 'Car (Electric)',
+        bus: 'Bus', train: 'Train', flight_short: 'Flight (Short)', flight_long: 'Flight (Long)',
+        electricity: 'Electricity', natural_gas: 'Natural Gas',
+        meat: 'Meat', dairy: 'Dairy', vegetables: 'Plant-based', electronics: 'Electronics'
+      };
+
+      logs.push({
+        label: labels[factorKey] || factorKey,
+        detail: amount + (data.distance ? ' km' : (currentCat === 'energy' ? ' kWh' : ' kg')),
+        emission: emission.toFixed(2),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        cat: currentCat
+      });
+      EcoSphere.Storage.set('ecosphere_logs', logs);
+      renderLogs();
+      e.target.reset();
+      updateEstimate();
+      EcoSphere.showToast('Activity logged successfully!', 'success');
+    });
+
+    document.getElementById('clearLogs').addEventListener('click', () => {
+      if (confirm('Clear all logged entries?')) {
+        logs = [];
+        EcoSphere.Storage.set('ecosphere_logs', logs);
+        renderLogs();
+        EcoSphere.showToast('All entries cleared', 'info');
+      }
+    });
+
+    // Init
+    renderFields();
+    renderLogs();
+  </script>
+</body>
+</html>
