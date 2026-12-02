@@ -1,4 +1,4 @@
-/**
+﻿/**
  * EcoSphere Charts Utility
  * Reusable chart configurations and helpers
  */
@@ -17,7 +17,10 @@ const ChartDefaults = {
 
   commonOptions: {
     responsive: true,
+    animation: { duration: 650 },
+    interaction: { mode: 'index', intersect: false },
     maintainAspectRatio: false,
+    resizeDelay: 150,
     plugins: {
       legend: {
         labels: {
@@ -132,3 +135,4 @@ window.EcoCharts = {
   createDoughnutChart,
   createBarChart
 };
+
