@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -73,7 +73,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
         <div>
           <h1 class="text-2xl sm:text-3xl font-bold">Dashboard</h1>
-          <p class="text-gray-500 dark:text-gray-400 mt-1">Your carbon intelligence overview • December 2026</p>
+          <p class="text-gray-500 dark:text-gray-400 mt-1">Your carbon intelligence overview â€¢ December 2026</p>
         </div>
         <div class="flex gap-3">
           <button onclick="EcoSphere.openModal('exportModal')" class="px-4 py-2 text-sm font-medium border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition">
@@ -89,7 +89,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <div class="stat-card bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
           <div class="text-sm text-gray-500 dark:text-gray-400 mb-1">Total Footprint (YTD)</div>
-          <div class="text-2xl font-bold">8.42 <span class="text-base font-medium text-gray-400">tCO₂e</span></div>
+          <div class="text-2xl font-bold">8.42 <span class="text-base font-medium text-gray-400">tCOâ‚‚e</span></div>
           <div class="mt-2 flex items-center gap-1 text-sm text-emerald-600">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
             -18.3% vs last year
@@ -97,7 +97,7 @@
         </div>
         <div class="stat-card bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700">
           <div class="text-sm text-gray-500 dark:text-gray-400 mb-1">This Month</div>
-          <div class="text-2xl font-bold">0.71 <span class="text-base font-medium text-gray-400">tCO₂e</span></div>
+          <div class="text-2xl font-bold">0.71 <span class="text-base font-medium text-gray-400">tCOâ‚‚e</span></div>
           <div class="mt-2 flex items-center gap-1 text-sm text-emerald-600">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"/></svg>
             -9% vs Nov
@@ -188,9 +188,9 @@
 
           <div class="bg-gradient-to-br from-primary-600 to-accent-600 rounded-2xl p-6 text-white">
             <h3 class="font-semibold text-lg mb-2">AI Recommendation</h3>
-            <p class="text-primary-100 text-sm mb-4">Switching 3 weekly car trips to public transit could save ~0.9 tCO₂e this year — enough to improve your score to A.</p>
+            <p class="text-primary-100 text-sm mb-4">Switching 3 weekly car trips to public transit could save ~0.9 tCOâ‚‚e this year â€” enough to improve your score to A.</p>
             <a href="insights.html" class="inline-flex items-center gap-1 text-sm font-medium bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg transition">
-              See full plan →
+              See full plan â†’
             </a>
           </div>
         </div>
@@ -260,7 +260,7 @@
       EcoCharts.createLineChart('trendChart',
         ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
         [{
-          label: 'tCO₂e',
+          label: 'tCOâ‚‚e',
           data: [1.12, 0.98, 0.95, 0.88, 0.82, 0.71, 0.68, 0.65, 0.72, 0.69, 0.71, 0.51],
           borderColor: EcoCharts.ChartDefaults.colors.primary,
           backgroundColor: EcoCharts.ChartDefaults.colors.primaryLight,
@@ -279,11 +279,11 @@
 
       // Activity Feed
       const activities = [
-        { title: 'Train commute', detail: '42 km • 1.72 kg CO₂e', time: '2 hours ago', icon: 'train' },
-        { title: 'Electricity usage', detail: '18.4 kWh • 4.29 kg CO₂e', time: 'Yesterday', icon: 'bolt' },
-        { title: 'Flight offset purchased', detail: '120 kg CO₂e neutralized', time: '2 days ago', icon: 'check' },
-        { title: 'Weekly groceries', detail: 'Plant-based focus • 6.1 kg CO₂e', time: '3 days ago', icon: 'leaf' },
-        { title: 'Car trip to office', detail: '28 km • 5.38 kg CO₂e', time: '4 days ago', icon: 'car' }
+        { title: 'Train commute', detail: '42 km â€¢ 1.72 kg COâ‚‚e', time: '2 hours ago', icon: 'train' },
+        { title: 'Electricity usage', detail: '18.4 kWh â€¢ 4.29 kg COâ‚‚e', time: 'Yesterday', icon: 'bolt' },
+        { title: 'Flight offset purchased', detail: '120 kg COâ‚‚e neutralized', time: '2 days ago', icon: 'check' },
+        { title: 'Weekly groceries', detail: 'Plant-based focus â€¢ 6.1 kg COâ‚‚e', time: '3 days ago', icon: 'leaf' },
+        { title: 'Car trip to office', detail: '28 km â€¢ 5.38 kg COâ‚‚e', time: '4 days ago', icon: 'car' }
       ];
 
       const feed = document.getElementById('activityFeed');
@@ -301,5 +301,8 @@
       });
     });
   </script>
+
+<script src="../js/report-export.js"></script>
 </body>
 </html>
+
