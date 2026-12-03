@@ -1,4 +1,4 @@
-﻿{
+{
     "version":  "2026.1",
     "source":  "IPCC / DEFRA / regional averages (illustrative)",
     "factors":  {
@@ -72,5 +72,12 @@
                         "unitConvention":  "Emission factors use the units specified in each factor entry.",
                         "validation":  "Factors must be positive numeric values.",
                         "limitation":  "Values are illustrative averages and vary by region and supplier."
-                    }
+                    },
+    "data_quality_guidance":  [
+                                  "Confirm that each activity amount uses the unit expected by its emission factor.",
+                                  "Treat emission factors as estimates rather than direct measurements.",
+                                  "Record the source and reporting period when maintaining factor values.",
+                                  "Review regional assumptions before using estimates in formal reporting.",
+                                  "Avoid combining factors with incompatible units."
+                              ]
 }
