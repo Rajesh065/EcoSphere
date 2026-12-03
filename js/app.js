@@ -1,4 +1,4 @@
-﻿/**
+/**
  * EcoSphere - Core Application Logic
  * Handles theme, navigation, modals, toasts, localStorage helpers
  */
@@ -177,4 +177,28 @@
   });
 })();
 
+// Reusable EcoSphere carbon value utilities.
+(function (global) {
+  "use strict";
 
+  const utilities = {
+    formatCarbonValue(value, decimals = 2) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return (0).toFixed(decimals);
+      return number.toFixed(decimals);
+    },
+
+    isValidActivityAmount(value) {
+      const number = Number(value);
+      return Number.isFinite(number) && number > 0;
+    },
+
+    clampCarbonTarget(value, minimum = 0, maximum = 100000) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return minimum;
+      return Math.min(maximum, Math.max(minimum, number));
+    }
+  };
+
+  global.EcoSphereUtilities = utilities;
+})(window);
