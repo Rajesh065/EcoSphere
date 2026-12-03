@@ -1,4 +1,4 @@
-﻿/**
+/**
  * EcoSphere Charts Utility
  * Reusable chart configurations and helpers
  */
@@ -136,3 +136,20 @@ window.EcoCharts = {
   createBarChart
 };
 
+// Reusable chart summary utility.
+window.EcoSphereChartSummary = function (values) {
+  const numbers = values.map(Number).filter(Number.isFinite);
+
+  if (numbers.length === 0) {
+    return { count: 0, total: 0, average: 0, maximum: 0 };
+  }
+
+  const total = numbers.reduce((sum, value) => sum + value, 0);
+
+  return {
+    count: numbers.length,
+    total: Number(total.toFixed(2)),
+    average: Number((total / numbers.length).toFixed(2)),
+    maximum: Math.max(...numbers)
+  };
+};
