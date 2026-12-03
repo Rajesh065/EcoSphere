@@ -1,4 +1,4 @@
-# EcoSphere — AI-Powered Carbon Intelligence Platform
+# EcoSphere â€” AI-Powered Carbon Intelligence Platform
 
 A modern, fully interactive front-end web application for personal and team carbon footprint tracking, AI-style recommendations, and community challenges.
 
@@ -6,12 +6,12 @@ A modern, fully interactive front-end web application for personal and team carb
 
 - **Responsive multi-page application** with working navigation
 - **Dark / Light mode** (persisted)
-- **Live Carbon Tracker** — log transport, energy, food & goods with real emission factors
-- **Interactive Dashboard** — charts, activity feed, stats, modals
-- **AI Insights** — prioritized recommendations + what-if scenario simulator
-- **Community** — challenges, leaderboard, social feed
+- **Live Carbon Tracker** â€” log transport, energy, food & goods with real emission factors
+- **Interactive Dashboard** â€” charts, activity feed, stats, modals
+- **AI Insights** â€” prioritized recommendations + what-if scenario simulator
+- **Community** â€” challenges, leaderboard, social feed
 - **LocalStorage persistence** for logged activities
-- **Toast notifications, modals, progress bars** — all functional
+- **Toast notifications, modals, progress bars** â€” all functional
 - Clean modern UI using Tailwind CSS + Chart.js
 
 ## Tech Stack
@@ -56,7 +56,7 @@ This is a complete, production-quality **front-end demonstration**. A full enter
 
 ---
 
-Built with care for climate action • 2026
+Built with care for climate action â€¢ 2026
 
 ## Improvements
 
@@ -80,3 +80,20 @@ The dashboard provides a CSV download of locally stored carbon activity records.
 ## Limitations
 
 Emission factors and recommendations are illustrative estimates. Actual emissions vary by location, supplier and methodology.
+
+## Usage Guidance
+
+### Recording activities
+
+1. Open the Carbon Tracker page.
+2. Select the activity category.
+3. Enter an amount using the unit requested by the form.
+4. Review estimated emissions before saving.
+
+### Understanding estimates
+
+Emission estimates depend on the factors supplied with the project. They are intended for awareness and comparison, not independently verified reporting.
+
+### Browser storage
+
+Clearing browser site data may remove locally stored application information.
